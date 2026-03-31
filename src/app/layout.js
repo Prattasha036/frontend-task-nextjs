@@ -4,7 +4,8 @@ import NavBar from "@/components/ui/shared/NavBar";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ContextProvider";
 import Footer from "@/components/ui/shared/Footer";
-import { Toaster } from "sonner"; // Sonner import korun
+import ThemeRegistry from "@/theme/ThemeRegistry";
+import ToasterProvider from "@/components/ToasterProvider";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
@@ -22,20 +23,25 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // suppressHydrationWarning যোগ করা ভালো যদি থিম বা ব্রাউজার এক্সটেনশন সমস্যা করে
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col" cz-shortcut-listen="true">
-        <AuthProvider>
-          <ThemeProvider>
-            {/* Toaster richColors use korle success/error alada color-e ashbe */}
-            <Toaster richColors position="top-center" closeButton />
+      <body className="min-h-screen flex flex-col">
+        <ThemeRegistry>
+          <AuthProvider>
+            <ThemeProvider>
+              <ToasterProvider />
 
-            <NavBar />
-            <main className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              {children}
-            </main>
-            <Footer />
-          </ThemeProvider>
-        </AuthProvider>
+              <NavBar />
+
+              <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                {children}
+              </main>
+
+              <Footer />
+            </ThemeProvider>
+          </AuthProvider>
+        </ThemeRegistry>
       </body>
     </html>
   );

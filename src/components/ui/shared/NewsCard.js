@@ -1,50 +1,115 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { Button } from "../button";
-import { Skeleton } from "@/components/ui/skeleton"; 
+import {
+  Card,
+  CardContent,
+  CardMedia,
+  Typography,
+  Button,
+  Skeleton,
+  Box,
+} from "@mui/material";
 
 export default function NewsCard({ item }) {
+  
   if (!item) {
-   
     return (
-      <div className="border p-4 rounded-md shadow-md flex flex-col h-full">
-        <Skeleton className="h-56 w-full mb-5 rounded" />
-        <Skeleton className="h-6 w-3/4 mb-3" />
-        <Skeleton className="h-4 w-full mb-2" />
-        <Skeleton className="h-4 w-full mb-2" />
-        <Skeleton className="h-10 w-full mt-auto" />
-      </div>
+      <Card sx={{ borderRadius: 3, boxShadow: 3, height: "100%" }}>
+        <Skeleton variant="rectangular" height={220} />
+        <CardContent>
+          <Skeleton height={30} width="80%" />
+          <Skeleton height={20} />
+          <Skeleton height={20} />
+          <Skeleton height={40} sx={{ mt: 2 }} />
+        </CardContent>
+      </Card>
     );
   }
 
-  // Normal NewsCard
   return (
-    <div className="border p-4 rounded-md shadow-md flex flex-col h-full">
+    <Card
+      sx={{
+        borderRadius: 3,
+        boxShadow: 3,
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        transition: "0.3s",
+        "&:hover": {
+          boxShadow: 6,
+        },
+      }}
+    >
       {/* Image */}
-      <div className="relative rounded overflow-hidden md:h-56 mb-5">
+      <Box sx={{ overflow: "hidden" }}>
         <Link href={`/news/${item._id}`}>
-          <Image
-            src={item.imageUrl}
-            width={500}
-            height={500}
-            alt="news Image"
-            className="w-full md:h-56 rounded hover:scale-105 cursor-pointer transition-all duration-200"
+          <CardMedia
+            component="img"
+            image={item.imageUrl}
+            alt="news image"
+            sx={{
+              height: 220,
+              objectFit: "cover",
+              transition: "0.3s",
+              "&:hover": {
+                transform: "scale(1.05)",
+              },
+              cursor: "pointer",
+            }}
           />
         </Link>
-      </div>
+      </Box>
 
       {/* Content */}
-      <h2 className="text-xl font-semibold my-3 line-clamp-1">{item.title}</h2>
-      <p className="mb-4 line-clamp-2">{item.description}</p>
+      <CardContent sx={{ flexGrow: 1 }}>
+        <Typography
+          variant="h6"
+          fontWeight="bold"
+          gutterBottom
+          sx={{
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {item.title}
+        </Typography>
 
-      <div className="mt-auto">
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          }}
+        >
+          {item.description}
+        </Typography>
+      </CardContent>
+
+      {/* Button */}
+      <Box sx={{ p: 2, pt: 0 }}>
         <Link href={`/news/${item._id}`}>
-          <Button className="w-full">Read More</Button>
+          <Button
+            fullWidth
+            variant="contained"
+            sx={{
+              backgroundColor: "#2563eb", // blue-600
+              "&:hover": {
+                backgroundColor: "#1d4ed8",
+              },
+              textTransform: "none",
+              fontWeight: "bold",
+            }}
+          >
+            Read More
+          </Button>
         </Link>
-      </div>
-    </div>
+      </Box>
+    </Card>
   );
 }
