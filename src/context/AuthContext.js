@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useState, useEffect } from "react";
-import { toast } from "sonner"; // Sonner toast import
+import { toast } from "sonner";
 
 const AuthContext = createContext();
 
@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
-  // Login/Register success hole toast dekhano
+  // Login/Register success
   const loginUser = async (email, password) => {
     const loggedInUser = { email, name: email.split("@")[0], id: Date.now() };
     setUser(loggedInUser);
@@ -35,7 +35,7 @@ export const AuthProvider = ({ children }) => {
 
   const logoutUser = () => {
     setUser(null);
-    setWishlist([]); // Logout hole wishlist clear
+    setWishlist([]);
     localStorage.removeItem("news_user");
     localStorage.removeItem("news_wishlist");
     toast.info("Logged out successfully.");

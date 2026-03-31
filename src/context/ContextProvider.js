@@ -1,12 +1,9 @@
-// context/ThemeContext.js
 "use client";
 
 import { createContext, useEffect, useState } from "react";
 
-// Create context
 export const ThemeContext = createContext();
 
-// Provider component
 export const ThemeProvider = ({ children }) => {
   const [isDarkMode, setIsDarkMode] = useState(false);
 

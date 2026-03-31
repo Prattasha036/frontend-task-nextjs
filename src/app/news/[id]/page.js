@@ -1,25 +1,35 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 import { HeartIcon } from "lucide-react";
+import { useParams } from "next/navigation";
 
-const NewsDetailsPage = ({ params }) => {
+const NewsDetailsPage = () => {
   const { user, addToWishlist } = useAuth();
-  const [post, setPost] = React.useState(null);
+  const [post, setPost] = useState(null);
 
-  const unwrappedParams = React.use(params);
-  const id = unwrappedParams.id;
+  const params = useParams();
+  const id = params?.id;
 
-  React.useEffect(() => {
+  useEffect(() => {
+    if (!id) return;
+
     fetch(`https://news-portal-api-data.onrender.com/api/news/${id}`, {
       cache: "no-store",
     })
       .then((res) => res.json())
-      .then((data) => setPost(data.data || data));
+      .then((data) => {
+        console.log("API DATA:", data);
+        setPost(data.data || data);
+      })
+      .catch((err) => {
+        console.error(err);
+        toast.error("Failed to load news!");
+      });
   }, [id]);
 
   const handleWishlistClick = () => {
@@ -29,11 +39,16 @@ const NewsDetailsPage = ({ params }) => {
       });
       return;
     }
+
     addToWishlist(post);
+    toast.success("Added to wishlist!");
   };
 
-  if (!post)
-    return <div className="py-20 text-center font-bold">Loading...</div>;
+  if (!post) {
+    return (
+      <div className="py-20 text-center font-bold text-lg">Loading news...</div>
+    );
+  }
 
   const formattedDate = post?.published_at
     ? new Date(post.published_at).toLocaleDateString()
@@ -41,7 +56,6 @@ const NewsDetailsPage = ({ params }) => {
 
   return (
     <section className="py-12 px-4">
-      
       <article className="max-w-4xl mx-auto p-6 shadow-md border rounded-lg bg-white border-gray-200">
         {/* Image */}
         {post?.imageUrl && (
@@ -56,7 +70,7 @@ const NewsDetailsPage = ({ params }) => {
           </div>
         )}
 
-        {/* Title Section - Forced Black Text */}
+        {/* Title + Wishlist */}
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
           <h2 className="text-3xl font-bold leading-tight text-black">
             {post?.title}
@@ -79,7 +93,7 @@ const NewsDetailsPage = ({ params }) => {
           </Button>
         </div>
 
-        {/* Meta Info - Forced Gray/Black */}
+        {/* Meta */}
         <div className="flex justify-between items-center text-sm mb-6 text-gray-500 border-b border-gray-100 pb-4">
           <p>{formattedDate}</p>
           <p>
@@ -102,7 +116,7 @@ const NewsDetailsPage = ({ params }) => {
           ))}
         </div>
 
-        {/* Content - Forced text colors */}
+        {/* Content */}
         <div className="space-y-4 leading-7">
           <p className="text-lg font-medium text-black leading-relaxed">
             {post?.snippet}
@@ -110,8 +124,7 @@ const NewsDetailsPage = ({ params }) => {
           <p className="text-gray-700">{post?.description}</p>
 
           <p className="text-gray-400 italic border-t border-gray-100 pt-4 mt-4">
-            Note: This is a detailed view of the news. You can save this to your
-            wishlist to read later.
+            Note: You can save this news to your wishlist.
           </p>
         </div>
       </article>

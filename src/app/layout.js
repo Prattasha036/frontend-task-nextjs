@@ -23,7 +23,6 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      // suppressHydrationWarning যোগ করা ভালো যদি থিম বা ব্রাউজার এক্সটেনশন সমস্যা করে
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col">
@@ -31,13 +30,10 @@ export default function RootLayout({ children }) {
           <AuthProvider>
             <ThemeProvider>
               <ToasterProvider />
-
               <NavBar />
-
-              <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <main className="grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 {children}
               </main>
-
               <Footer />
             </ThemeProvider>
           </AuthProvider>

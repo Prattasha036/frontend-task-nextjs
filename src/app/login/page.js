@@ -6,7 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import Link from "next/link"; // Link import korun
+import Link from "next/link";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email format"),
@@ -30,7 +30,7 @@ export default function LoginPage() {
     if (success) {
       alert("Login Successful! Going to Home...");
       router.push("/");
-      router.refresh(); // NavBar update korar jonno
+      router.refresh();
     } else {
       alert("Login Failed. Please check your email and password.");
     }
@@ -71,7 +71,7 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        {/* Register Redirect Link */}
+        {/* Register */}
         <p className="text-center text-sm text-gray-600">
           Don't have an account?{" "}
           <Link

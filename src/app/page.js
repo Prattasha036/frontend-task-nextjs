@@ -6,7 +6,7 @@ const Home = async () => {
   const data = await fetch(
     "https://news-portal-api-data.onrender.com/api/news",
     {
-      cache: "no-store", // disable caching
+      cache: "no-store",
     },
   );
 

@@ -33,7 +33,7 @@ export default function RegisterPage() {
     if (success) {
       alert("Registration Successful! Redirecting to Home...");
       router.push("/");
-      router.refresh(); // NavBar update korar jonno
+      router.refresh();
     }
   };
 
@@ -84,7 +84,7 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        {/* Login Redirect Link */}
+        {/* Login Redirect */}
         <p className="text-center text-sm text-gray-600">
           Already have an account?{" "}
           <Link

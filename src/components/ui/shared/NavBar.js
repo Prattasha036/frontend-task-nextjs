@@ -81,7 +81,7 @@ export default function NavBar() {
       className={`sticky top-0 z-50 w-full shadow-sm border-b ${isDarkMode ? "bg-gray-900 text-white border-gray-800" : "bg-white text-black border-gray-100"}`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <Link href="/" className="font-extrabold text-2xl tracking-tighter">
             DAILY <span className="text-red-600">NEWS</span>
           </Link>
